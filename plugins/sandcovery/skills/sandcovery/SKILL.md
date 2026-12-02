@@ -9,6 +9,6 @@ The Sandcovery tools come from the `sandcovery` MCP server this plugin adds. Eve
 
 Call `listSandboxes` before `createSandbox`, and reuse a sandbox that is already running. Run a command with `execSandbox`; for a long one, `detachExecSandbox` leaves it running, so have it write its output to a file and read it later with `downloadFile`. `uploadFile` writes UTF-8 text of at most 1 MiB, and `downloadFile` reads a file of at most 1 MiB. The results of one request hold at most 1 MiB together, so read bigger output in parts with `execSandbox` and `head` or `split`.
 
-A sandbox costs money while it runs, so destroy it with `destroySandbox` when the work is finished unless the person asked to keep it. `estimateCost` prices a sandbox before creating it, and `listProviders` and `listCatalog` compare providers.
+A sandbox costs money while it runs, so destroy it with `destroySandbox` when the work is finished unless the person asked to keep it. `estimateCost` prices a sandbox before creating it, and `listProviders` and `getProvider` compare providers.
 
 Fetch https://www.sandcovery.com/docs/mcp for the tool list and https://www.sandcovery.com/docs for API keys, the REST API and the CLI.
