@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sandcovery": {
+      "type": "http",
+      "url": "https://www.sandcovery.com/api/mcp"
+    }
+  }
+}

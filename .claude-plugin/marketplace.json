@@ -1,0 +1,17 @@
+{
+  "name": "sandcovery",
+  "description": "Claude plugins from Sandcovery",
+  "owner": {
+    "name": "Starcovery LLC",
+    "url": "https://www.sandcovery.com"
+  },
+  "plugins": [
+    {
+      "name": "sandcovery",
+      "source": "./plugins/sandcovery",
+      "description": "Run code in cloud sandboxes from any provider, and keep them running after the chat ends",
+      "category": "development",
+      "homepage": "https://www.sandcovery.com/docs/mcp"
+    }
+  ]
+}
