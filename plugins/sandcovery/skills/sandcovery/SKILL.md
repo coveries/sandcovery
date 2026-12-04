@@ -5,7 +5,7 @@ description: Run code in cloud sandboxes from any provider through the Sandcover
 
 # Sandcovery
 
-The Sandcovery tools come from the `sandcovery` MCP server this plugin adds. Every Sandcovery tool needs a sign-in, and until then no Sandcovery tools load: run `/mcp`, pick `plugin:sandcovery:sandcovery`, select Authenticate, sign in, and choose the organization to work in.
+The Sandcovery tools come from the `sandcovery` MCP server this plugin adds. Every Sandcovery tool needs a sign-in, and until then no Sandcovery tools load. In Claude Code, run `/mcp`, pick `plugin:sandcovery:sandcovery`, select Authenticate, sign in, and choose the organization to work in. In Capy, open the Sandcovery plugin under Settings, then MCP & plugins, select Connect under Tools, sign in, and choose the organization.
 
 Call `listSandboxes` before `createSandbox`, and reuse a sandbox that is already running. Run a command with `execSandbox`; for a long one, `detachExecSandbox` leaves it running, so have it write its output to a file and read it later with `downloadFile`. `uploadFile` writes UTF-8 text of at most 1 MiB, and `downloadFile` reads a file of at most 1 MiB. The results of one request hold at most 1 MiB together, so read bigger output in parts with `execSandbox` and `head` or `split`.
 

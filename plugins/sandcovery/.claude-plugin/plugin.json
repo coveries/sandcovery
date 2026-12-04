@@ -1,7 +1,7 @@
 {
   "name": "sandcovery",
   "displayName": "Sandcovery",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Run code in cloud sandboxes from any provider, and keep them running after the chat ends",
   "author": {
     "name": "Starcovery LLC",
