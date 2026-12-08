@@ -1,14 +1,14 @@
 {
   "name": "sandcovery",
   "displayName": "Sandcovery",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Run code in cloud sandboxes from any provider, and keep them running after the chat ends",
   "author": {
     "name": "Starcovery LLC",
     "url": "https://www.sandcovery.com"
   },
   "homepage": "https://www.sandcovery.com/docs/mcp",
-  "repository": "https://github.com/starcovery/sandcovery-claude-plugins",
+  "repository": "https://github.com/coveries/sandcovery",
   "privacyPolicyUrl": "https://www.sandcovery.com/privacy",
   "termsOfServiceUrl": "https://www.sandcovery.com/terms",
   "license": "MIT",
