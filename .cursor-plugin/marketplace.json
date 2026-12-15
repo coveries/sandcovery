@@ -1,0 +1,16 @@
+{
+  "name": "sandcovery",
+  "owner": {
+    "name": "Starcovery LLC"
+  },
+  "metadata": {
+    "description": "Cursor plugins from Sandcovery"
+  },
+  "plugins": [
+    {
+      "name": "sandcovery",
+      "source": "plugins/sandcovery",
+      "description": "Run code in cloud sandboxes from many providers, and keep them running after the chat ends"
+    }
+  ]
+}

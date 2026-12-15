@@ -1,8 +1,8 @@
-# Sandcovery Claude Plugins
+# Sandcovery Plugins
 
-Claude plugins from Sandcovery.
+The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. It adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes from many providers and keep them running after the chat ends.
 
-## Install
+## Claude
 
 In Claude Code:
 
@@ -11,12 +11,44 @@ In Claude Code:
 /plugin install sandcovery@sandcovery
 ```
 
+Then run `/mcp`, pick `plugin:sandcovery:sandcovery`, and select Authenticate to sign in.
+
 In the Claude app, open Customize, then Plugins, choose Add marketplace, and add `coveries/sandcovery` from a repository.
 
-In Capy, open https://capy.ai/settings/mcp?github=https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery and add the plugin, then select Connect under Tools on its page to sign in. The `sandcovery` folder is both a Claude plugin and an Agent Plugins 1.1.0 plugin: `plugin.json` and `mcp.json` at its root are for Capy, and `.claude-plugin/` and `.mcp.json` are for Claude.
+## Capy
 
-## Plugins
+Open https://capy.ai/settings/mcp?github=https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery and add the plugin, then select Connect under Tools on its page to sign in.
 
-- sandcovery: run code in cloud sandboxes from any provider, and keep them running after the chat ends. Run `/mcp`, pick `plugin:sandcovery:sandcovery`, and select Authenticate to sign in.
+## Cursor
 
-This repository is published from `apps/sandcovery/claude-plugins` in the Coveries monorepo, and changes go there. A change to a plugin raises the `version` in its `plugin.json`, because an installed plugin stays on the version it has.
+In the Cursor CLI, add this repository as a plugin marketplace:
+
+```
+cursor-agent plugin marketplace add https://github.com/coveries/sandcovery
+```
+
+Then run `/plugins`, open the Marketplace tab, pick Sandcovery, and install it. Set the plugin's `SANDCOVERY_API_KEY` variable to an API key from https://www.sandcovery.com/app/keys; the Cursor CLI reads it from the `SANDCOVERY_API_KEY` environment variable. The agent reaches what the key reaches, within its spend limit and allowed providers.
+
+## Gemini CLI
+
+```
+gemini extensions install https://github.com/coveries/sandcovery
+```
+
+Then run `/mcp auth sandcovery` in Gemini CLI to sign in.
+
+## Kiro
+
+In the Kiro IDE, open the Powers panel, select Add Custom Power, then Import power from a repository URL, and enter https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery. In the Kiro CLI, clone this repository and run:
+
+```
+kiro-cli powers install sandcovery/plugins/sandcovery
+```
+
+The first Sandcovery tool call opens the sign-in.
+
+## Layout
+
+`plugins/sandcovery` is an Agent Plugins 1.1.0 plugin: `plugin.json` and `mcp.json` at its root are for Capy and Kiro. `.claude-plugin/` and `.mcp.json` are for Claude, `.cursor-plugin/` is for Cursor, and `gemini-extension.json` at the repository root is for Gemini CLI.
+
+This repository is published from `apps/sandcovery/claude-plugins` in the Coveries monorepo, and changes go there. A change to the plugin raises the `version` in every manifest, because an installed plugin stays on the version it has.

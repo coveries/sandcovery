@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "sandcovery",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "displayName": "Sandcovery",
-  "description": "Run code in cloud sandboxes from any provider, and keep them running after the chat ends",
+  "description": "Run code in cloud sandboxes from many providers, and keep them running after the chat ends",
   "author": {
     "name": "Starcovery LLC",
     "url": "https://www.sandcovery.com"

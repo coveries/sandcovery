@@ -1,0 +1,35 @@
+{
+  "name": "sandcovery",
+  "displayName": "Sandcovery",
+  "version": "1.1.3",
+  "description": "Run code in cloud sandboxes from many providers, and keep them running after the chat ends",
+  "author": {
+    "name": "Starcovery LLC"
+  },
+  "homepage": "https://www.sandcovery.com/docs/mcp",
+  "repository": "https://github.com/coveries/sandcovery",
+  "license": "MIT",
+  "logo": ".claude-plugin/icon.png",
+  "keywords": ["sandboxes", "cloud", "code execution", "agents", "pricing"],
+  "category": "developer-tools",
+  "commands": [],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "SANDCOVERY_API_KEY": {
+        "type": "string",
+        "title": "Sandcovery API key",
+        "description": "An API key from https://www.sandcovery.com/app/keys. The agent reaches what the key reaches, within its spend limit and allowed providers."
+      }
+    },
+    "required": ["SANDCOVERY_API_KEY"]
+  },
+  "mcpServers": {
+    "sandcovery": {
+      "url": "https://www.sandcovery.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SANDCOVERY_API_KEY}"
+      }
+    }
+  }
+}
