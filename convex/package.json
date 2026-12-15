@@ -1,0 +1,72 @@
+{
+  "name": "@sandcovery/convex",
+  "version": "0.1.0",
+  "description": "Track the status of each user's Sandcovery sandboxes in Convex.",
+  "keywords": [
+    "convex",
+    "convex-component",
+    "sandbox",
+    "sandcovery",
+    "webhooks"
+  ],
+  "homepage": "https://www.sandcovery.com",
+  "bugs": {
+    "email": "team@sandcovery.com"
+  },
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "imports": {
+    "#*": "./*"
+  },
+  "exports": {
+    ".": "./src/client/index.ts",
+    "./node": "./src/client/node.ts",
+    "./convex.config.js": "./src/component/convex.config.ts",
+    "./_generated/component.js": "./src/component/_generated/component.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/client/index.d.ts",
+        "default": "./dist/client/index.js"
+      },
+      "./node": {
+        "types": "./dist/client/node.d.ts",
+        "default": "./dist/client/node.js"
+      },
+      "./convex.config.js": {
+        "types": "./dist/component/convex.config.d.ts",
+        "default": "./dist/component/convex.config.js"
+      },
+      "./_generated/component.js": {
+        "types": "./dist/component/_generated/component.d.ts"
+      }
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "typecheck": "effect-tsgo tsc"
+  },
+  "devDependencies": {
+    "@coveries/sandcovery-contract": "workspace:*",
+    "@coveries/tooling": "workspace:*",
+    "@coveries/tsconfig": "workspace:*",
+    "@sandcovery/sdk": "workspace:*",
+    "convex": "catalog:",
+    "effect": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "@sandcovery/sdk": ">=0.48.0",
+    "convex": "^1.51.2"
+  },
+  "engines": {
+    "node": ">=24.14"
+  }
+}
