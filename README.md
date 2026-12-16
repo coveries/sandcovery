@@ -47,6 +47,10 @@ kiro-cli powers install sandcovery/plugins/sandcovery
 
 The first Sandcovery tool call opens the sign-in.
 
+## Privacy and Support
+
+Read Sandcovery's [privacy policy](https://www.sandcovery.com/privacy) and [terms](https://www.sandcovery.com/terms). For support, email [team@sandcovery.com](mailto:team@sandcovery.com).
+
 ## Layout
 
 `plugins/sandcovery` is an Agent Plugins 1.1.0 plugin: `plugin.json` and `mcp.json` at its root are for Capy and Kiro. `.claude-plugin/` and `.mcp.json` are for Claude, `.cursor-plugin/` is for Cursor, and `gemini-extension.json` at the repository root is for Gemini CLI.
