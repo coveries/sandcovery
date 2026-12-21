@@ -1,0 +1,47 @@
+name: n8n Publish
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - n8n/**
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: n8n-publish
+
+jobs:
+  publish:
+    name: Publish @sandcovery/n8n-nodes-sandcovery to npm
+    if: github.ref == 'refs/heads/master'
+    environment: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # Exchanges the OIDC token for npm trusted publishing, which also attaches the provenance statement
+    steps:
+      - name: Check Out the Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set Up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Publish the Committed n8n/ Files to npm Once npm Does Not Serve Their Version Yet
+        working-directory: n8n
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version package.json)
+          if npm view --prefer-online "@sandcovery/n8n-nodes-sandcovery@$version" version > /dev/null 2> "$RUNNER_TEMP/npm-view.log"; then
+            echo "- npm already serves @sandcovery/n8n-nodes-sandcovery $version." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          grep --quiet E404 "$RUNNER_TEMP/npm-view.log"
+          npm publish
