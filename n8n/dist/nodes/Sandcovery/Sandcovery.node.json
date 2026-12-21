@@ -1,0 +1,18 @@
+{
+  "node": "@sandcovery/n8n-nodes-sandcovery.sandcovery",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Development"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://www.sandcovery.com/docs/keys"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://www.npmjs.com/package/@sandcovery/n8n-nodes-sandcovery"
+      }
+    ]
+  }
+}

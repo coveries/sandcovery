@@ -1,0 +1,57 @@
+{
+  "name": "@sandcovery/n8n-nodes-sandcovery",
+  "version": "0.1.0",
+  "description": "n8n community node for Sandcovery: create a sandbox, run commands in it and destroy it from a workflow or an AI agent.",
+  "keywords": [
+    "n8n",
+    "n8n-community-node-package",
+    "sandbox",
+    "sandcovery"
+  ],
+  "homepage": "https://www.sandcovery.com",
+  "bugs": {
+    "email": "team@sandcovery.com"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Sandcovery",
+    "email": "team@sandcovery.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coveries/sandcovery.git",
+    "directory": "n8n"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@coveries/constant": "0.0.0",
+    "@coveries/sandcovery-contract": "0.0.0",
+    "@coveries/tsconfig": "0.0.0",
+    "@sandcovery/sdk": "0.48.0",
+    "n8n-workflow": "^2.50.12",
+    "typescript": "^7.0.2",
+    "vite-plus": "1.9.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/SandcoveryApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Sandcovery/Sandcovery.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "vp pack",
+    "typecheck": "effect-tsgo tsc"
+  }
+}
