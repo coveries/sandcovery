@@ -1,6 +1,6 @@
 {
   "name": "@sandcovery/n8n-nodes-sandcovery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Sandcovery: create a sandbox, run commands in it and destroy it from a workflow or an AI agent.",
   "keywords": [
     "n8n",
