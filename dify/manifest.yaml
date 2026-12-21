@@ -1,0 +1,27 @@
+version: 0.1.0
+type: plugin
+author: sandcovery
+name: sandcovery
+repo: https://github.com/coveries/sandcovery
+contact: team@sandcovery.com
+label:
+  en_US: Sandcovery
+description:
+  en_US: Create a Sandcovery sandbox, run shell commands in it and destroy it.
+icon: icon.svg
+resource:
+  memory: 268435456
+plugins:
+  tools:
+    - provider/sandcovery.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-12-17T00:00:00Z
+privacy: PRIVACY.md

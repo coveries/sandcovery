@@ -1,0 +1,39 @@
+identity:
+  name: create_sandbox
+  author: sandcovery
+  label:
+    en_US: Create Sandbox
+description:
+  human:
+    en_US: Start a sandbox. Sandcovery destroys it at its TTL.
+  llm: Create a Sandcovery sandbox and return its id. Destroy it when you are done; Sandcovery destroys it at ttl_seconds anyway.
+parameters:
+  - name: slug
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Slug
+    human_description:
+      en_US: The provider and size to run, such as sandcovery/2x4:cheapest. Unset runs sandcovery/2x4.
+    llm_description: The provider and size to run, such as sandcovery/2x4:cheapest. Leave it unset for sandcovery/2x4.
+  - name: ttl_seconds
+    type: number
+    required: false
+    form: llm
+    min: 60
+    max: 86400
+    label:
+      en_US: TTL seconds
+    human_description:
+      en_US: Seconds after which Sandcovery destroys the sandbox. Unset means one hour, or the API key's cap when that is lower.
+    llm_description: Seconds after which Sandcovery destroys the sandbox, from 60 to 86400 and no more than the API key's cap, if it has one. Leave it unset for one hour, or the key's cap when that is lower.
+output_schema:
+  type: object
+  properties:
+    sandbox_id:
+      type: string
+      description: The sandbox id
+extra:
+  python:
+    source: tools/create_sandbox.py

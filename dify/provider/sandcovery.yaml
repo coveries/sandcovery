@@ -1,0 +1,26 @@
+identity:
+  author: sandcovery
+  name: sandcovery
+  label:
+    en_US: Sandcovery
+  description:
+    en_US: Create a Sandcovery sandbox, run shell commands in it and destroy it.
+  icon: icon.svg
+  tags:
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: Your Sandcovery API key
+    url: https://www.sandcovery.com/app/keys
+tools:
+  - tools/create_sandbox.yaml
+  - tools/run_command.yaml
+  - tools/destroy_sandbox.yaml
+extra:
+  python:
+    source: provider/sandcovery.py

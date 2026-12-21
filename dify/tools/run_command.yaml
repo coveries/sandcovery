@@ -1,0 +1,43 @@
+identity:
+  name: run_command
+  author: sandcovery
+  label:
+    en_US: Run Command
+description:
+  human:
+    en_US: Run a shell command in a sandbox and return its exit code and output.
+  llm: Run a shell command to its end in a Sandcovery sandbox and return its exit code, stdout and stderr. A non-zero exit code is a normal answer.
+parameters:
+  - name: sandbox_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The id Create Sandbox returned.
+    llm_description: The sandbox id that create_sandbox returned.
+  - name: command
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Command
+    human_description:
+      en_US: A shell command line.
+    llm_description: A shell command line, run by a POSIX shell on a Linux or macOS sandbox and by Windows PowerShell on a Windows sandbox.
+output_schema:
+  type: object
+  properties:
+    exit_code:
+      type: integer
+      description: The command's exit code
+    stdout:
+      type: string
+      description: The command's standard output
+    stderr:
+      type: string
+      description: The command's standard error
+extra:
+  python:
+    source: tools/run_command.py

@@ -1,0 +1,6 @@
+.ruff_cache/
+.turbo/
+.venv/
+__pycache__/
+node_modules/
+package.json

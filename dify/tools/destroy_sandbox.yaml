@@ -1,0 +1,22 @@
+identity:
+  name: destroy_sandbox
+  author: sandcovery
+  label:
+    en_US: Destroy Sandbox
+description:
+  human:
+    en_US: Destroy a sandbox at its provider.
+  llm: Destroy a Sandcovery sandbox. Destroying a destroyed sandbox returns it unchanged.
+parameters:
+  - name: sandbox_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The id Create Sandbox returned.
+    llm_description: The sandbox id that create_sandbox returned.
+extra:
+  python:
+    source: tools/destroy_sandbox.py
