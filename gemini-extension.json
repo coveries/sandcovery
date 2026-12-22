@@ -1,6 +1,6 @@
 {
   "name": "sandcovery",
-  "version": "1.1.3",
+  "version": "1.1.6",
   "description": "Run code in cloud sandboxes from many providers, and keep them running after the chat ends",
   "mcpServers": {
     "sandcovery": {

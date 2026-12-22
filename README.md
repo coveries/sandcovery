@@ -13,7 +13,7 @@ In Claude Code:
 
 Then run `/mcp`, pick `plugin:sandcovery:sandcovery`, and select Authenticate to sign in.
 
-In the Claude app, open Customize, then Plugins, choose Add marketplace, and add `coveries/sandcovery` from a repository.
+In Claude on the web or Claude Desktop, open Plugins in the sidebar, or Customize, then Plugins, if the sidebar shows Customize. Choose Add, then Add marketplace, and add `coveries/sandcovery` from a repository; on a Team or Enterprise plan, an Owner controls whether members can add their own marketplaces. Sandcovery then appears among the plugins: select it, then Add. The [Claude section](https://www.sandcovery.com/docs/mcp#claude) of Sandcovery's docs covers signing in.
 
 ## Capy
 
@@ -39,13 +39,7 @@ Then run `/mcp auth sandcovery` in Gemini CLI to sign in.
 
 ## Kiro
 
-In the Kiro IDE, open the Powers panel, select Add Custom Power, then Import power from a repository URL, and enter https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery. In the Kiro CLI, clone this repository and run:
-
-```
-kiro-cli powers install sandcovery/plugins/sandcovery
-```
-
-The first Sandcovery tool call opens the sign-in.
+In the Kiro IDE, open the Powers panel, select Add Custom Power, then Import power from a repository URL, and enter https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery. The first Sandcovery tool call opens the sign-in.
 
 ## Privacy and Support
 

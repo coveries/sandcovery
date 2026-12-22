@@ -1,4 +1,5 @@
 ---
+name: run
 description: Run a command in a Sandcovery sandbox and show its output
 argument-hint: the command to run
 ---

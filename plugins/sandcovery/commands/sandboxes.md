@@ -1,4 +1,5 @@
 ---
+name: sandboxes
 description: Show the Sandcovery sandboxes and agents that are running
 ---
 
