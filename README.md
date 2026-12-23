@@ -17,7 +17,7 @@ In Claude on the web or Claude Desktop, open Plugins in the sidebar, or Customiz
 
 ## Capy
 
-Open https://capy.ai/settings/mcp?github=https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery and add the plugin, then select Connect under Tools on its page to sign in.
+Open https://capy.ai/settings/mcp?github=https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery and add the plugin, then select Connect under Tools on its page to sign in. The [Capy guide](https://www.sandcovery.com/docs/capy) also covers signing in cloud machines without a key.
 
 ## Cursor
 
