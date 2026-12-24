@@ -1,3 +1,4 @@
+import { open } from "@coveries/sandcovery-contract/open";
 import { Sandbox } from "@coveries/sandcovery-contract/sandbox";
 import { WEBHOOK_SIGNATURE_HEADER } from "@coveries/sandcovery-contract/webhooks";
 import type { Sandcovery } from "@sandcovery/sdk";
@@ -15,7 +16,7 @@ import { Option, Schema } from "effect";
 import type { ComponentApi } from "#src/component/_generated/component.ts";
 import type { record } from "#src/component/record.ts";
 
-const SandboxJson = Schema.fromJsonString(Sandbox);
+const SandboxJson = Schema.fromJsonString(open(Sandbox));
 
 const encode = Schema.encodeSync(SandboxJson);
 
@@ -42,7 +43,7 @@ export class SandboxRecords {
     ctx: { runMutation: GenericActionCtx<GenericDataModel>["runMutation"] },
     sandcovery: Sandcovery,
     owner: string | null,
-    call: () => Promise<typeof Sandbox.Type>
+    call: () => Promise<typeof SandboxJson.Type>
   ) {
     const observedAt = Date.now();
     const sandbox = await call();
