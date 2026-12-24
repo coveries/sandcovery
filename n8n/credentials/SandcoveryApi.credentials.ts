@@ -8,6 +8,8 @@ import type {
   INodeProperties,
 } from "n8n-workflow";
 
+import packageJson from "#package.json" with { type: "json" };
+
 export class SandcoveryApi implements ICredentialType {
   name = "sandcoveryApi";
 
@@ -30,7 +32,10 @@ export class SandcoveryApi implements ICredentialType {
 
   authenticate: IAuthenticateGeneric = {
     properties: {
-      headers: { Authorization: "=Bearer {{$credentials.apiKey}}" },
+      headers: {
+        Authorization: "=Bearer {{$credentials.apiKey}}",
+        "User-Agent": `sandcovery-sdk-n8n/${packageJson.version}`,
+      },
     },
     type: "generic",
   };

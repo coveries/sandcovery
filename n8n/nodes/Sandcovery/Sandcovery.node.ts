@@ -67,7 +67,7 @@ export class Sandcovery implements INodeType {
         options: [
           {
             action: "Create a sandbox",
-            description: "Start a sandbox that Sandcovery destroys at its TTL",
+            description: "Start a sandbox",
             name: "Create",
             routing: {
               request: { body: {}, method: "POST", url: "/sandboxes" },
@@ -144,7 +144,7 @@ export class Sandcovery implements INodeType {
             displayName: "TTL Seconds",
             default: 3600,
             description:
-              "Seconds after which Sandcovery destroys the sandbox. A value above the API key's cap is refused.",
+              "Seconds after which Sandcovery tries to destroy the sandbox. A value above the API key's cap is refused.",
             name: "ttlSeconds",
             routing: {
               send: {

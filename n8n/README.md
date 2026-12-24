@@ -8,6 +8,8 @@ Run shell commands in a [Sandcovery](https://www.sandcovery.com) sandbox from an
 
 ## Install
 
+On self-hosted n8n 3, first set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on the server and restart it. n8n hasn't verified this package yet, and n8n 3 blocks unverified packages by default.
+
 On self-hosted n8n, open **Settings**, then **Community Nodes**, select **Install**, enter `@sandcovery/n8n-nodes-sandcovery` and confirm.
 
 ## Set Up the Credential
@@ -74,7 +76,7 @@ Copy this workflow and paste it onto an empty n8n canvas:
 
 Open each Sandcovery node, select your Sandcovery API credential, then select **Execute workflow**. Run Command outputs `exit_code` 0 and `stdout` `hello from n8n` and `Linux`, and Destroy outputs the sandbox with `end_reason` `destroyed`.
 
-If the workflow stops before Destroy, Sandcovery destroys the sandbox when its TTL runs out, here after 600 seconds.
+If the workflow stops before Destroy, Sandcovery tries to destroy the sandbox when its TTL runs out, here after 600 seconds.
 
 ## Operations
 
