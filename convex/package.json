@@ -1,6 +1,6 @@
 {
   "name": "@sandcovery/convex",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track the status of each user's Sandcovery sandboxes in Convex.",
   "keywords": [
     "convex",
