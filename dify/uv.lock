@@ -1228,21 +1228,21 @@ wheels = [
 
 [[package]]
 name = "sandcovery"
-version = "0.47.0"
+version = "0.54.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx2", extra = ["ws"] },
     { name = "pydantic" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/52/ae/bed4b24e4e105dad5d3b579b30dfe8ff706243ab717f826ffa714a17f26c/sandcovery-0.47.0.tar.gz", hash = "sha256:c109f441a330a627691b28a74ee84e50c9e08276aee26429cbd28690c5ab39a4", size = 74511, upload-time = "2026-12-16T01:57:47.437Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1d/9b/a4f1d8a00cd59c843b9eabcf80d3d1a2cbf9378d051bc4a303a232a67a52/sandcovery-0.54.1.tar.gz", hash = "sha256:9b6b67ceeea302dc6e7592e520c4b4a07ef0f46ee7587f0f413e5ed5ce1191a3", size = 84316, upload-time = "2026-12-24T18:06:49.434Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/37/05/0cf38d61f0ec618e2a92b30c53059c02ad0519b704d5dfa6365e3460b852/sandcovery-0.47.0-py3-none-any.whl", hash = "sha256:85d1b790be99252fdaca5b96edd1869ab9cd2ec2f765c90f840e4f895dbeec4f", size = 69443, upload-time = "2026-12-16T01:57:46.145Z" },
+    { url = "https://files.pythonhosted.org/packages/27/88/f108b89ac48135cd9122980640d870a4fea862837207a512bfd690a1b1a7/sandcovery-0.54.1-py3-none-any.whl", hash = "sha256:9a26a955cdc9ad8471c408965eadb75d551420682a3357df3b7781f5a5212a95", size = 76975, upload-time = "2026-12-24T18:06:48.118Z" },
 ]
 
 [[package]]
 name = "sandcovery-dify"
-version = "0.1.0"
+version = "0.1.1"
 source = { virtual = "." }
 dependencies = [
     { name = "dify-plugin" },
@@ -1258,7 +1258,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "dify-plugin", specifier = ">=0.11.1,<0.12.0" },
-    { name = "sandcovery", specifier = ">=0.47.0" },
+    { name = "sandcovery", specifier = ">=0.54.1" },
 ]
 
 [package.metadata.requires-dev]

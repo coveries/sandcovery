@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: sandcovery
 name: sandcovery
@@ -9,6 +9,9 @@ label:
 description:
   en_US: Create a Sandcovery sandbox, run shell commands in it and destroy it.
 icon: icon.svg
+tags:
+  - agent
+  - utilities
 resource:
   memory: 268435456
 plugins:

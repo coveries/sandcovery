@@ -5,8 +5,8 @@ identity:
     en_US: Create Sandbox
 description:
   human:
-    en_US: Start a sandbox. Sandcovery destroys it at its TTL.
-  llm: Create a Sandcovery sandbox and return its id. Destroy it when you are done; Sandcovery destroys it at ttl_seconds anyway.
+    en_US: Start a sandbox.
+  llm: Create a Sandcovery sandbox and return its id. Destroy it when you are done.
 parameters:
   - name: slug
     type: string
@@ -26,8 +26,8 @@ parameters:
     label:
       en_US: TTL seconds
     human_description:
-      en_US: Seconds after which Sandcovery destroys the sandbox. Unset means one hour, or the API key's cap when that is lower.
-    llm_description: Seconds after which Sandcovery destroys the sandbox, from 60 to 86400 and no more than the API key's cap, if it has one. Leave it unset for one hour, or the key's cap when that is lower.
+      en_US: Seconds after which Sandcovery tries to destroy the sandbox. Unset means one hour, or the API key's cap when that is lower.
+    llm_description: Seconds after which Sandcovery tries to destroy the sandbox, from 60 to 86400 and no more than the API key's cap, if it has one. Leave it unset for one hour, or the key's cap when that is lower.
 output_schema:
   type: object
   properties:

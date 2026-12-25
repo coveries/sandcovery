@@ -26,6 +26,17 @@ parameters:
     human_description:
       en_US: A shell command line.
     llm_description: A shell command line, run by a POSIX shell on a Linux or macOS sandbox and by Windows PowerShell on a Windows sandbox.
+  - name: timeout_seconds
+    type: number
+    required: false
+    form: llm
+    min: 1
+    max: 86400
+    label:
+      en_US: Timeout seconds
+    human_description:
+      en_US: Seconds after which Sandcovery stops the command. Unset means 300, or the provider's limit when that is lower. A self-hosted Dify ends a tool call after 600 seconds by default.
+    llm_description: Seconds after which Sandcovery stops the command, from 1 to 86400 and no more than the provider's limit. Leave it unset for 300, or the provider's limit when that is lower. Dify itself may end the call sooner, by default after 600.
 output_schema:
   type: object
   properties:

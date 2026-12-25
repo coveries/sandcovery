@@ -30,7 +30,7 @@ python-dotenv==1.2.4
 pyyaml==6.0.5
 regex==2026.12.10
 requests==2.34.2
-sandcovery==0.47.0
+sandcovery==0.54.1
 socksio==1.0.0
 tiktoken==0.14.0
 truststore==0.10.5 ; sys_platform != 'emscripten'

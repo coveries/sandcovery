@@ -15,12 +15,12 @@ Create an API key in the [dashboard](https://www.sandcovery.com/app/keys). In Di
 Create a Workflow app and chain these nodes:
 
 1. **Start**.
-2. **Create Sandbox**. Leave Slug and TTL seconds unset to run `sandcovery/2x4` for at most one hour.
+2. **Create Sandbox**. Leave Slug and TTL seconds unset to run `sandcovery/2x4` with a TTL of at most one hour.
 3. **Run Command**. Set Sandbox ID to Create Sandbox's `sandbox_id` and Command to `echo hello from dify && uname -s`.
 4. **Destroy Sandbox**. Set Sandbox ID to Create Sandbox's `sandbox_id`.
 5. **End**, with an output set to Run Command's `stdout`.
 
-Run it. The output is `hello from dify` and `Linux`. If the workflow stops before Destroy Sandbox, Sandcovery destroys the sandbox when its TTL runs out.
+Run it. The output is `hello from dify` and `Linux`. If the workflow stops before Destroy Sandbox, Sandcovery tries to destroy the sandbox when its TTL runs out.
 
 In an Agent app, add the three tools so the model can create a sandbox, run commands in it and destroy it.
 
@@ -29,10 +29,16 @@ In an Agent app, add the three tools so the model can create a sandbox, run comm
 | Tool | Inputs | Outputs |
 | --- | --- | --- |
 | Create Sandbox | `slug`, `ttl_seconds` (60 to 86400, and no more than the API key's cap) | `sandbox_id` and the sandbox as JSON |
-| Run Command | `sandbox_id`, `command` | `exit_code`, `stdout`, `stderr` |
+| Run Command | `sandbox_id`, `command`, `timeout_seconds` (1 to 86400, and no more than the longest command the sandbox's provider runs) | `exit_code`, `stdout`, `stderr` |
 | Destroy Sandbox | `sandbox_id` | the destroyed sandbox as JSON |
 
 A command that exits non-zero still succeeds as a tool call, with its exit code in `exit_code`.
+
+## Long Commands
+
+A command stops after 300 seconds, or at the provider's limit when that is lower. Set Timeout seconds higher for a longer build or test.
+
+A self-hosted Dify ends every tool call after 600 seconds by default. To go past that, raise `PLUGIN_MAX_EXECUTION_TIMEOUT`, `PLUGIN_DAEMON_TIMEOUT` and, for Agent apps, `DIFY_AGENT_OUTBOUND_HTTP_READ_TIMEOUT` in the `.env` file of its `docker` folder and run `docker compose up -d` again. Dify also limits a whole workflow or agent run, to an hour by default in 1.21. The sandbox's TTL has to be longer than the command too.
 
 ## Links
 
