@@ -1,9 +1,18 @@
 # @sandcovery/convex
 
-Convex sandbox records: `new SandboxRecords(components.sandcovery)` with `list`/`get`/`sync` (owner, sandbox id, sandbox).
+Create [Sandcovery](https://www.sandcovery.com) sandboxes from your [Convex](https://www.convex.dev) actions and show each user their status in React.
 
-`npm install @sandcovery/convex @sandcovery/sdk`, for `"use node"` actions. Set the key with `npx convex env set`.
+```bash
+npm install @sandcovery/convex @sandcovery/sdk
+```
 
-Guide: https://www.sandcovery.com/docs/frameworks/convex
+The component keeps a record of each sandbox. `new SandboxRecords(components.sandcovery)` has three methods:
 
-Only here: owner comes from `ctx.auth`, never the client; `sync` never changes owner; records are never deleted.
+- `list` returns a page of one owner's sandboxes.
+- `get` returns one sandbox's record.
+- `sync` saves the sandbox that an SDK call returns.
+
+The [Convex guide](https://www.sandcovery.com/docs/frameworks/convex) has the setup and the code for each file. Call the SDK from actions in a `"use node"` file. If your `convex.json` sets `node.nodeVersion`, use `"24"` or later.
+
+- The component doesn't check who can access a sandbox. Get the owner from `ctx.auth`, never from the client.
+- `sync` never changes a record's owner, and the component never deletes a record.
