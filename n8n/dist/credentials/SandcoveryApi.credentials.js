@@ -1,7 +1,7 @@
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 const require_origin = require("../origin-BOQ2uhjC.js");
 // package.json
-var version = "0.1.3";
+var version = "0.1.4";
 // credentials/SandcoveryApi.credentials.ts
 var SandcoveryApi = class {
 	name = "sandcoveryApi";

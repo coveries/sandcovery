@@ -88,6 +88,8 @@ If the workflow stops before Destroy, Sandcovery tries to destroy the sandbox wh
 
 A command that exits non-zero still succeeds, with its exit code in `exit_code`.
 
+When the node gets several items, commands for the same sandbox run one after another, in the order of the items. Commands for different sandboxes run at the same time.
+
 ## Links
 
 Read Sandcovery's [privacy policy](https://www.sandcovery.com/privacy) and [terms](https://www.sandcovery.com/terms). For support, email [team@sandcovery.com](mailto:team@sandcovery.com).
