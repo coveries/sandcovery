@@ -1,6 +1,6 @@
 # Sandcovery Plugins
 
-The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. It adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes from many providers and keep them running after the chat ends.
+The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. Sandcovery is a sandbox router: one API for sandbox providers, with routing by price, start time or uptime. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes from many providers and keep them running after the chat ends.
 
 ## Claude
 
