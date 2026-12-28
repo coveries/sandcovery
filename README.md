@@ -1,6 +1,24 @@
 # Sandcovery Plugins
 
-The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. Sandcovery is a sandbox router: one API for sandbox providers, with routing by price, start time or uptime. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes from many providers and keep them running after the chat ends.
+The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-router): one API that starts isolated cloud machines on many providers and picks one by price, start time or uptime. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes from many providers and keep them running after the chat ends.
+
+## What You Can Ask
+
+Once the plugin is installed and signed in, ask in your own words:
+
+- "Which provider starts a 2 vCPU, 4 GiB sandbox fastest, and what does it cost an hour?"
+- "Run this Python script in the cheapest sandbox, then destroy it."
+- "Start a sandbox on E2B with my key. If E2B is full, use my Daytona key."
+
+In Claude Code, `/sandcovery:run` runs one command in a sandbox:
+
+```
+/sandcovery:run python3 -c "print(6 * 7)"
+```
+
+If a provider can't start a sandbox because it is full, offline or too slow, Sandcovery can try the next one. By default it uses your own [provider keys](https://www.sandcovery.com/app/credentials) first, and each provider bills you directly, with no markup. You can also start without a provider account: the Free plan has 50 vCPU hours a month, or 500 with a saved card.
+
+For an MCP client that isn't listed below, add the server `https://www.sandcovery.com/api/mcp`. The [MCP guide](https://www.sandcovery.com/docs/mcp) has the steps for ChatGPT, Codex and others.
 
 ## Claude
 
