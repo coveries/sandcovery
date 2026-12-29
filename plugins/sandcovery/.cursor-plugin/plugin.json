@@ -1,7 +1,7 @@
 {
   "name": "sandcovery",
   "displayName": "Sandcovery",
-  "version": "1.1.13",
+  "version": "1.1.14",
   "description": "Run code in cloud sandboxes from many providers, and keep them running after the chat ends",
   "author": {
     "name": "Starcovery LLC"
@@ -19,7 +19,7 @@
       "SANDCOVERY_API_KEY": {
         "type": "string",
         "title": "Sandcovery API key",
-        "description": "An API key from https://www.sandcovery.com/app/keys. The agent reaches what the key reaches, within its spend limit and allowed providers."
+        "description": "An API key from https://www.sandcovery.com/app/keys. The agent has the same access as the key, within the key's spend limit and allowed providers."
       }
     },
     "required": ["SANDCOVERY_API_KEY"]

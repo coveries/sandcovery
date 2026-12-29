@@ -1,10 +1,10 @@
 # Sandcovery Plugins
 
-The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-router): one API that starts isolated cloud machines on many providers and picks one by price, start time or uptime. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes from many providers and keep them running after the chat ends.
+The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-router): one API that starts isolated cloud machines on many providers and picks a provider by price, start time or uptime. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes and keep them running after the chat ends.
 
 ## What You Can Ask
 
-Once the plugin is installed and signed in, ask in your own words:
+After you install the plugin and sign in, ask in your own words:
 
 - "Which provider starts a 2 vCPU, 4 GiB sandbox fastest, and what does it cost an hour?"
 - "Run this Python script in the cheapest sandbox, then destroy it."
@@ -36,11 +36,11 @@ Then run `/mcp` and pick `plugin:sandcovery:sandcovery` or another Sandcovery se
 
 If `/mcp` lists no Sandcovery server, your Claude Code settings or your organization's managed MCP configuration may be blocking it. If your settings block it, allow it there. If your organization does, ask your Claude Code admin to add or allow it.
 
-In Claude on the web or Claude Desktop, open Plugins in the sidebar, or Customize, then Plugins, if the sidebar shows Customize. Choose Add, then Add marketplace, and add `coveries/sandcovery` from a repository; on a Team or Enterprise plan, an Owner controls whether members can add their own marketplaces. Sandcovery then appears among the plugins: select it, then Add. The [Claude section](https://www.sandcovery.com/docs/mcp#claude) of Sandcovery's docs covers signing in.
+In Claude on the web or Claude Desktop, open Plugins in the sidebar. If the sidebar shows Customize, open Customize, then Plugins. Choose Add, then Add marketplace, and add `coveries/sandcovery` from a repository. Sandcovery then appears among the plugins: select it, then Add. On a Team or Enterprise plan, an Owner controls whether members can add their own marketplaces. The [Claude section](https://www.sandcovery.com/docs/mcp#claude) of Sandcovery's docs covers signing in.
 
 ## Capy
 
-Open https://capy.ai/settings/mcp?github=https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery and add the plugin, then select Connect on its page to sign in. The [Capy guide](https://www.sandcovery.com/docs/capy) also covers signing in cloud machines without a key.
+Open https://capy.ai/settings/mcp?github=https://github.com/coveries/sandcovery/tree/master/plugins/sandcovery and add the plugin, then select Connect on its page to sign in. The [Capy guide](https://www.sandcovery.com/docs/capy) also covers how cloud machines sign in without a key.
 
 ## Cursor
 
@@ -50,7 +50,7 @@ In the Cursor CLI, add this repository as a plugin marketplace:
 cursor-agent plugin marketplace add https://github.com/coveries/sandcovery
 ```
 
-Then run `/plugins`, open the Marketplace tab, pick Sandcovery, and install it. Set the plugin's `SANDCOVERY_API_KEY` variable to an API key from https://www.sandcovery.com/app/keys; the Cursor CLI reads it from the `SANDCOVERY_API_KEY` environment variable. The agent reaches what the key reaches, within its spend limit and allowed providers.
+Then run `/plugins`, open the Marketplace tab, pick Sandcovery, and install it. Set the plugin's `SANDCOVERY_API_KEY` variable to an API key from https://www.sandcovery.com/app/keys. The Cursor CLI reads it from the `SANDCOVERY_API_KEY` environment variable. The agent has the same access as the key, within the key's spend limit and allowed providers.
 
 ## Gemini CLI
 
