@@ -72,4 +72,4 @@ Read Sandcovery's [privacy policy](https://www.sandcovery.com/privacy) and [term
 
 `plugins/sandcovery` is an Agent Plugins 1.1.0 plugin: `plugin.json` and `mcp.json` at its root are for Capy and Kiro. `.claude-plugin/` and `.mcp.json` are for Claude, `.cursor-plugin/` is for Cursor, and `gemini-extension.json` at the repository root is for Gemini CLI.
 
-The plugin is published from `apps/sandcovery/claude-plugins` in the Coveries monorepo, and changes go there. `packages/sandcovery-skill/generate.ts` writes the plugin's manifests and its skill, so edit those in that file. Raise `VERSION` there with every change to the plugin.
+The plugin is published from `apps/sandcovery/claude-plugins` in the Coveries monorepo. `packages/sandcovery-skill/generate.ts` writes the plugin's manifests and its skill; edit those in that file. Raise `VERSION` there with every change to the plugin.
