@@ -32,7 +32,9 @@ In Claude Code:
 /plugin install sandcovery@sandcovery
 ```
 
-Then run `/mcp`, pick `plugin:sandcovery:sandcovery`, and select Authenticate to sign in.
+Then run `/mcp` and pick `plugin:sandcovery:sandcovery` or another Sandcovery server. If it's disabled, select Enable and pick it again. If it offers Authenticate, select that and sign in to Sandcovery.
+
+If `/mcp` lists no Sandcovery server, your Claude Code settings or your organization's managed MCP configuration may be blocking it. If your settings block it, allow it there. If your organization does, ask your Claude Code admin to add or allow it.
 
 In Claude on the web or Claude Desktop, open Plugins in the sidebar, or Customize, then Plugins, if the sidebar shows Customize. Choose Add, then Add marketplace, and add `coveries/sandcovery` from a repository; on a Team or Enterprise plan, an Owner controls whether members can add their own marketplaces. Sandcovery then appears among the plugins: select it, then Add. The [Claude section](https://www.sandcovery.com/docs/mcp#claude) of Sandcovery's docs covers signing in.
 
