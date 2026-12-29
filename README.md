@@ -1,10 +1,16 @@
-# Sandcovery: A Sandbox Router for AI Agents
+# Sandcovery: A Sandbox Router and Unified Sandbox API for AI Agents
 
-Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-routers): one API that starts isolated cloud machines on many providers and picks a provider by price, start time or uptime. This repository holds the Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes and keep them running after the chat ends.
+Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-routers) and [unified sandbox API](https://www.sandcovery.com/sandbox-router-for-e2b-daytona-modal-cloudflare): one API that starts isolated cloud machines on E2B, Daytona, Modal and [many other providers](https://www.sandcovery.com/providers), and picks a provider by price, start time or uptime. It is an [OpenRouter for sandboxes](https://www.sandcovery.com/what-is-a-sandbox-router) and a [ComputeSDK alternative](https://www.sandcovery.com/computesdk-alternatives) with no markup on your own provider keys. This repository holds the Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes and keep them running after the chat ends.
 
-## Route Sandboxes Across Providers With One API
+## Install And Route Across E2B, Daytona And Modal
 
-Send one create call with a size and no provider name. List the providers you allow in `only` and pick a ranking. If a start fails, Sandcovery can try the next one. Install `@sandcovery/sdk` and set `SANDCOVERY_API_KEY` to a key from [API Keys](https://www.sandcovery.com/app/keys).
+Install the TypeScript SDK and set `SANDCOVERY_API_KEY` to a key from [API Keys](https://www.sandcovery.com/app/keys):
+
+```sh
+npm install @sandcovery/sdk
+```
+
+Send one create call with a size and no provider name. List the providers you allow in `only` and pick a ranking. If a start fails, Sandcovery can try the next one.
 
 For this example, [connect a provider key](https://www.sandcovery.com/app/credentials) for at least one provider in `only`. If you have no provider key, omit the `provider` line to use free core-hours.
 
@@ -28,7 +34,13 @@ try {
 
 Use `:cheapest` to rank by hourly price, or `:most-reliable` to rank by recent uptime. The [price index](https://www.sandcovery.com/sandbox-router-index) compares providers on price, start time and uptime.
 
+Python clients install with `pip install sandcovery` and pass the same `slug` and `provider={"only": [...]}` to `sandboxes.create`. The CLI installs with `npm install --global sandcovery`.
+
 The router is a hosted service. Its SDKs, CLI and this plugin are MIT licensed. To see how it differs from other routers, read the [comparison](https://www.sandcovery.com/sandbox-routers#compare).
+
+## Sandcovery Or ComputeSDK?
+
+Both are sandbox routers with one API for E2B, Daytona, Modal and other providers, and both sell credits that run on E2B, Daytona and Modal. On your own provider keys, Sandcovery adds 0% and ComputeSDK charges 5% of what its credits would cost. The [ComputeSDK alternatives](https://www.sandcovery.com/computesdk-alternatives) page compares fees, keys and routing, and [Sandcovery vs ComputeSDK](https://www.sandcovery.com/sandcovery-vs-computesdk) has the side-by-side table. ComputeSDK's fee and routing details link their [pricing](https://www.computesdk.com/pricing) and [routing](https://docs.computesdk.com/platform/routing) pages, read December 29, 2026.
 
 ## What You Can Ask
 
