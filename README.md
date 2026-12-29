@@ -16,7 +16,7 @@ In Claude Code, `/sandcovery:run` runs one command in a sandbox:
 /sandcovery:run python3 -c "print(6 * 7)"
 ```
 
-If a provider can't start a sandbox because it is full, offline or too slow, Sandcovery can try the next one. By default it uses your own [provider keys](https://www.sandcovery.com/app/credentials) first, and each provider bills you directly, with no markup. You can also start without a provider account: the Free plan has 50 vCPU hours a month, or 500 with a saved card.
+If a provider can't start a sandbox because it is full, offline or too slow, Sandcovery can try the next one. By default it uses your own [provider keys](https://www.sandcovery.com/app/credentials) first, and each provider bills you directly, with no markup. You can also start without a provider account: the Free plan has about 2 core-days a month, or about 21 with a saved card.
 
 For an MCP client that isn't listed below, add the server `https://www.sandcovery.com/api/mcp`. The [MCP guide](https://www.sandcovery.com/docs/mcp) has the steps for ChatGPT, Codex and others.
 
