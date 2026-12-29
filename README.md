@@ -1,6 +1,34 @@
-# Sandcovery Plugins
+# Sandcovery: A Sandbox Router for AI Agents
 
-The Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-router): one API that starts isolated cloud machines on many providers and picks a provider by price, start time or uptime. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes and keep them running after the chat ends.
+Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-routers): one API that starts isolated cloud machines on many providers and picks a provider by price, start time or uptime. This repository holds the Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes and keep them running after the chat ends.
+
+## Route Sandboxes Across Providers With One API
+
+Send one create call with a size and no provider name. List the providers you allow in `only` and pick a ranking. If a start fails, Sandcovery can try the next one. Install `@sandcovery/sdk` and set `SANDCOVERY_API_KEY` to a key from [API Keys](https://www.sandcovery.com/app/keys).
+
+For this example, [connect a provider key](https://www.sandcovery.com/app/credentials) for at least one provider in `only`. If you have no provider key, omit the `provider` line to use free core-hours.
+
+```ts
+import { Sandcovery } from "@sandcovery/sdk";
+
+const { sandboxes } = new Sandcovery();
+const { id } = await sandboxes.create({
+  slug: "sandcovery/2x4:fastest",
+  provider: { only: ["e2b", "daytona", "daytonav2", "modal"] },
+  ttl_seconds: 300,
+});
+
+try {
+  const run = await sandboxes.exec(id, { command: "uname -a" });
+  console.log(run.stdout);
+} finally {
+  await sandboxes.destroy(id);
+}
+```
+
+Use `:cheapest` to rank by hourly price, or `:most-reliable` to rank by recent uptime. The [price index](https://www.sandcovery.com/sandbox-router-index) compares providers on price, start time and uptime.
+
+The router is a hosted service. Its SDKs, CLI and this plugin are MIT licensed. To see how it differs from other routers, read the [comparison](https://www.sandcovery.com/sandbox-routers#compare).
 
 ## What You Can Ask
 
