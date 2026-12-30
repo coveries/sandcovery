@@ -64,7 +64,7 @@
   },
   "peerDependencies": {
     "@sandcovery/sdk": ">=0.48.0",
-    "convex": "^1.51.2"
+    "convex": "^1.52.0"
   },
   "engines": {
     "node": ">=24.14"
