@@ -29,7 +29,7 @@ In an Agent app, add the three tools so the model can create a sandbox, run comm
 | Tool | Inputs | Outputs |
 | --- | --- | --- |
 | Create Sandbox | `slug`, `ttl_seconds` (60 to 86400, and no more than the API key's cap) | `sandbox_id` and the sandbox as JSON |
-| Run Command | `sandbox_id`, `command`, `timeout_seconds` (1 to 86400, and no more than the longest command the sandbox's provider runs) | `exit_code`, `stdout`, `stderr` |
+| Run Command | `sandbox_id`, `command`, `timeout_seconds` (1 to 86400, and no more than the provider's time limit for a command) | `exit_code`, `stdout`, `stderr` |
 | Destroy Sandbox | `sandbox_id` | the destroyed sandbox as JSON |
 
 A command that exits non-zero still succeeds as a tool call, with its exit code in `exit_code`.
@@ -38,7 +38,7 @@ A command that exits non-zero still succeeds as a tool call, with its exit code 
 
 A command stops after 300 seconds, or at the provider's limit when that is lower. Set Timeout seconds higher for a longer build or test.
 
-A self-hosted Dify ends every tool call after 600 seconds by default. To go past that, raise `PLUGIN_MAX_EXECUTION_TIMEOUT`, `PLUGIN_DAEMON_TIMEOUT` and, for Agent apps, `DIFY_AGENT_OUTBOUND_HTTP_READ_TIMEOUT` in the `.env` file of its `docker` folder and run `docker compose up -d` again. Dify also limits a whole workflow or agent run, to an hour by default in 1.21. The sandbox's TTL has to be longer than the command too.
+A self-hosted Dify ends every tool call after 600 seconds by default. To go past that, raise `PLUGIN_MAX_EXECUTION_TIMEOUT`, `PLUGIN_DAEMON_TIMEOUT` and, for Agent apps, `DIFY_AGENT_OUTBOUND_HTTP_READ_TIMEOUT` in the `.env` file of its `docker` folder and run `docker compose up -d` again. Dify also limits a whole workflow or agent run. The default in 1.21 is an hour. The sandbox's TTL also has to outlast the command.
 
 ## Links
 

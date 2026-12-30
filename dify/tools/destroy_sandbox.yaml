@@ -15,7 +15,7 @@ parameters:
     label:
       en_US: Sandbox ID
     human_description:
-      en_US: The id Create Sandbox returned.
+      en_US: The ID Create Sandbox returned.
     llm_description: The sandbox id that create_sandbox returned.
 extra:
   python:

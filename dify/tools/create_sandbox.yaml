@@ -15,7 +15,7 @@ parameters:
     label:
       en_US: Slug
     human_description:
-      en_US: The provider and size to run, such as sandcovery/2x4:cheapest. Unset runs sandcovery/2x4.
+      en_US: The provider and size to run, such as sandcovery/2x4:cheapest. Leave it unset to run sandcovery/2x4.
     llm_description: The provider and size to run, such as sandcovery/2x4:cheapest. Leave it unset for sandcovery/2x4.
   - name: ttl_seconds
     type: number
@@ -26,14 +26,14 @@ parameters:
     label:
       en_US: TTL seconds
     human_description:
-      en_US: Seconds after which Sandcovery tries to destroy the sandbox. Unset means one hour, or the API key's cap when that is lower.
+      en_US: Seconds after which Sandcovery tries to destroy the sandbox. Leave it unset for one hour, or the API key's cap when that is lower.
     llm_description: Seconds after which Sandcovery tries to destroy the sandbox, from 60 to 86400 and no more than the API key's cap, if it has one. Leave it unset for one hour, or the key's cap when that is lower.
 output_schema:
   type: object
   properties:
     sandbox_id:
       type: string
-      description: The sandbox id
+      description: The sandbox ID
 extra:
   python:
     source: tools/create_sandbox.py

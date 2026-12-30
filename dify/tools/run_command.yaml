@@ -15,7 +15,7 @@ parameters:
     label:
       en_US: Sandbox ID
     human_description:
-      en_US: The id Create Sandbox returned.
+      en_US: The ID Create Sandbox returned.
     llm_description: The sandbox id that create_sandbox returned.
   - name: command
     type: string
@@ -35,8 +35,8 @@ parameters:
     label:
       en_US: Timeout seconds
     human_description:
-      en_US: Seconds after which Sandcovery stops the command. Unset means 300, or the provider's limit when that is lower. A self-hosted Dify ends a tool call after 600 seconds by default.
-    llm_description: Seconds after which Sandcovery stops the command, from 1 to 86400 and no more than the provider's limit. Leave it unset for 300, or the provider's limit when that is lower. Dify itself may end the call sooner, by default after 600.
+      en_US: Seconds after which Sandcovery stops the command. Leave it unset for 300, or the provider's limit when that is lower. A self-hosted Dify ends a tool call after 600 seconds by default.
+    llm_description: Seconds after which Sandcovery stops the command, from 1 to 86400 and no more than the provider's limit. Leave it unset for 300, or the provider's limit when that is lower. Dify itself may end the call sooner, after 600 seconds by default.
 output_schema:
   type: object
   properties:
