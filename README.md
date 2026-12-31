@@ -12,7 +12,7 @@ npm install @sandcovery/sdk
 
 Send one create call with a size and no provider name. List the providers you allow in `only` and pick a ranking. If a start fails, Sandcovery can try the next one.
 
-For this example, [connect a provider key](https://www.sandcovery.com/app/credentials) for at least one provider in `only`. If you have no provider key, omit the `provider` line to use free core-hours.
+For this example, [connect a provider key](https://www.sandcovery.com/app/credentials) for at least one provider in `only`. If you have no provider key, [save a card](https://www.sandcovery.com/app/billing) and omit the `provider` line to use free core-hours.
 
 ```ts
 import { Sandcovery } from "@sandcovery/sdk";
@@ -56,7 +56,7 @@ In Claude Code, `/sandcovery:run` runs one command in a sandbox:
 /sandcovery:run python3 -c "print(6 * 7)"
 ```
 
-If a provider can't start a sandbox because it is full, offline or too slow, Sandcovery can try the next one. By default it uses your own [provider keys](https://www.sandcovery.com/app/credentials) first, and each provider bills you directly, with no markup. You can also start without a provider account: the Free plan has about 2 core-days a month, or about 21 with a saved card.
+If a provider can't start a sandbox because it is full, offline or too slow, Sandcovery can try the next one. By default it uses your own [provider keys](https://www.sandcovery.com/app/credentials) first, and each provider bills you directly, with no markup. You can also start without a provider account: the Free plan has about 21 core-days a month once you save a card or buy credits.
 
 For an MCP client that isn't listed below, add the server `https://www.sandcovery.com/api/mcp`. The [MCP guide](https://www.sandcovery.com/docs/mcp) has the steps for ChatGPT, Codex and others.
 
