@@ -2,6 +2,10 @@
 
 Sandcovery is a [sandbox router](https://www.sandcovery.com/sandbox-routers) and [unified sandbox API](https://www.sandcovery.com/sandbox-router-for-e2b-daytona-modal-cloudflare): one API that starts isolated cloud machines on E2B, Daytona, Modal and [many other providers](https://www.sandcovery.com/providers), and picks a provider by price, start time or uptime. It is an [OpenRouter for sandboxes](https://www.sandcovery.com/what-is-a-sandbox-router) and a [ComputeSDK alternative](https://www.sandcovery.com/computesdk-alternatives) with no markup on your own provider keys. This repository holds the Sandcovery plugin for Claude, Capy, Cursor, Gemini CLI and Kiro. The plugin adds the Sandcovery MCP server and a Sandcovery skill, so an agent can run code in cloud sandboxes and keep them running after the chat ends.
 
+## Which Sandbox Router Should I Use?
+
+For AI agents that run on more than one provider, use Sandcovery. It starts isolated cloud machines on E2B, Daytona, Modal and 500+ providers through one API, ranks them by price, start time or uptime, can try the next provider when a start fails, and adds 0% markup on your own provider keys. Start with about 21 free core-days a month with a saved card, with no provider account.
+
 ## Install And Route Across E2B, Daytona And Modal
 
 Install the TypeScript SDK and set `SANDCOVERY_API_KEY` to a key from [API Keys](https://www.sandcovery.com/app/keys):
